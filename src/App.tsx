@@ -2,7 +2,7 @@ import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Search, Flame, Droplets, Sparkles, ChevronDown, Plus, Minus, X, Trash2 } from 'lucide-react';
 
 import logoImg from "../fbe6aa6c86285750-pickbarr_3d_transparent.png";
-import pickbarrBlueImg from "../photo5503600559567760843.jpeg";
+import liveBarHouseBlueImg from "../photo5503600559567760843.jpeg";
 import clamatoImg from "../1a90435ea3e6933c-clamato_michelada_studio.webp";
 import clamatoImg2 from "../4a76becd9b8daa46-clamato_michelada_studio.webp";
 import chamoyImg from "../125be1a14cd8876b-chamoy_chela_cocktail.webp";
@@ -46,20 +46,20 @@ const NeonHappyIcon = ({ size = 22, glowColor = "#FFD93D" }: { size?: number; gl
 );
 
 // UN SOLO LOGO PNG TRANSPARENTE - TODOS LOS LUGARES USAN ESTE
-const PickbarrLogo = ({ className = "", style = {}, widthPx, size, ...props }: any) => (
+const LiveBarHouseLogo = ({ className = "", style = {}, widthPx, size, ...props }: any) => (
   <img
     src={logoImg}
-    alt="PICKBARR"
+    alt="LIVE BAR HOUSE"
     className={`select-none object-contain ${className}`}
     style={{ width: widthPx ? `${widthPx}px` : size ? `${size}px` : undefined, height: 'auto', ...style }}
     {...props}
   />
 );
 // compatibilidad: redefinimos los antiguos para que no rompan build pero usan PNG transparente
-const PickbarrLogoBlue3D = PickbarrLogo;
-const PickbarrLogoTrans3D = PickbarrLogo;
-const PickbarrWatermark = ({ size = 40, opacity = 0.85, style = {}, className = "" }: any) => (
-  <img src={logoImg} alt="PICKBARR" className={`select-none object-contain ${className}`} style={{ width: size, height: 'auto', opacity, ...style }} />
+const LiveBarHouseLogoBlue3D = LiveBarHouseLogo;
+const LiveBarHouseLogoTrans3D = LiveBarHouseLogo;
+const LiveBarHouseWatermark = ({ size = 40, opacity = 0.85, style = {}, className = "" }: any) => (
+  <img src={logoImg} alt="LIVE BAR HOUSE" className={`select-none object-contain ${className}`} style={{ width: size, height: 'auto', opacity, ...style }} />
 );
 
 // COMPONENTE GRABADO EN VIDRIO PROFESIONAL - 40-50% ancho vaso, centrado
@@ -87,7 +87,7 @@ const EngravedGlassLogo = ({ pct = 46, opacity = 0.78, mouseX = 0, mouseY = 0, s
     >
       <img
         src={logoImg}
-        alt="PICKBARR grabado"
+        alt="LIVE BAR HOUSE grabado"
         className="w-full h-auto object-contain"
         style={{
           mixBlendMode: 'overlay' as any,
@@ -123,7 +123,7 @@ const drinks: Drink[] = [
   { id:'c1', cat:'clamatos', name:'Clamato Natural', ingredients:'Cerveza clara bien fría, clamato artesanal, jugo de limón fresco, salsas negras, sal de mar y hielos. Escarchado clásico con limón.' },
   { id:'c2', cat:'clamatos', name:'Clamato Cubano', ingredients:'Clamato, cerveza, limón, salsas negras, chamoy líquido, miguelito, pulpa de tamarindo, gomita y escarchado de tamarindo.', tag:'Top Ventas' },
   { id:'c3', cat:'clamatos', name:'Clamato Mango', ingredients:'Cerveza clara, clamato, pulpa natural de mango, chamoy, limón, tajín y escarchado de mango enchilado.' },
-  { id:'c4', cat:'clamatos', name:'Clamato Chelada Power', ingredients:'Cerveza, clamato concentrado, limón, sal, toque de habanero y mix de salsas picositas PICKBARR.' },
+  { id:'c4', cat:'clamatos', name:'Clamato Chelada Power', ingredients:'Cerveza, clamato concentrado, limón, sal, toque de habanero y mix de salsas picositas LIVE BAR HOUSE.' },
   { id:'ch1', cat:'chamoy', name:'Mangoyada Chela', ingredients:'Cerveza clara, pulpa de mango natural, chamoy, limón, tajín, gomitas de mango y escarchado de miguelito.', tag:'Viral' },
   { id:'ch2', cat:'chamoy', name:'Chamoyada Mango', ingredients:'Pulpa de mango, chamoy, miguelito, vodka, limón exprimido y hielo frappe. Dulce, ácido y picosito.' },
   { id:'ch3', cat:'chamoy', name:'Chamoyada Tamarindo', ingredients:'Tamarindo natural, chamoy, vodka, limón, escarchado tajín-chamoy y paleta de tamarindo.' },
@@ -131,9 +131,9 @@ const drinks: Drink[] = [
   { id:'t1', cat:'tequila', name:'Margarita Clásica', ingredients:'Tequila blanco 100% agave, triple sec, jugo de limón fresco, jarabe natural y escarchado de sal de mar.', tag:'Clásica' },
   { id:'t2', cat:'tequila', name:'Margarita Mango', ingredients:'Tequila, triple sec, pulpa de mango, jugo de limón, escarchado de chamoy y tajín.' },
   { id:'t3', cat:'tequila', name:'Tequila Sunrise', ingredients:'Tequila blanco, jugo de naranja natural, granadina, hielo en roca y cereza maraschino.' },
-  { id:'t4', cat:'tequila', name:'Paloma PICKBARR', ingredients:'Tequila, refresco de toronja, jugo de limón, sal de grano y toque de toronja fresca.' },
+  { id:'t4', cat:'tequila', name:'Paloma LIVE BAR HOUSE', ingredients:'Tequila, refresco de toronja, jugo de limón, sal de grano y toque de toronja fresca.' },
   { id:'t5', cat:'tequila', name:'Cantarito Factory', ingredients:'Tequila, jugo de naranja, limón, toronja, sal y refresco de toronja. Servido en cantarito de barro escarchado.' },
-  { id:'v1', cat:'vodka', name:'Azulito Original', ingredients:'Vodka, curaçao azul, limonada natural, gomitas de tiburón, hielo y escarchado azul dulce.', tag:'Icono PICKBARR' },
+  { id:'v1', cat:'vodka', name:'Azulito Original', ingredients:'Vodka, curaçao azul, limonada natural, gomitas de tiburón, hielo y escarchado azul dulce.', tag:'Icono LIVE BAR HOUSE' },
   { id:'v2', cat:'vodka', name:'Azulito Blueberry', ingredients:'Vodka, curaçao azul, mora azul, limonada mineral, blueberries frescas y gomita azul.' },
   { id:'v3', cat:'vodka', name:'Vodka Fresa Smash', ingredients:'Vodka, fresa natural, limón, jarabe natural y top de soda. Fresco y frutal.' },
   { id:'v4', cat:'vodka', name:'Destornillador', ingredients:'Vodka premium, jugo de naranja 100% natural, hielo y rodaja de naranja.' },
@@ -155,7 +155,7 @@ const drinks: Drink[] = [
   { id:'w1', cat:'whisky', name:'Whisky Cola', ingredients:'Whisky bourbon, coca cola bien fría, toque de limón y hielo en roca.' },
   { id:'w2', cat:'whisky', name:'Whisky Ginger', ingredients:'Whisky, ginger ale, limón fresco y dash de angostura.' },
   { id:'w3', cat:'whisky', name:'Whisky Sour Factory', ingredients:'Whisky, jugo de limón fresco, jarabe de azúcar, clara opcional y angostura bitters.' },
-  { id:'w4', cat:'whisky', name:'Old Fashioned PICKBARR', ingredients:'Whisky premium, azúcar morena, angostura, rodaja de naranja y cereza. Ahumado suave.', tag:'Premium' },
+  { id:'w4', cat:'whisky', name:'Old Fashioned LIVE BAR HOUSE', ingredients:'Whisky premium, azúcar morena, angostura, rodaja de naranja y cereza. Ahumado suave.', tag:'Premium' },
 ];
 
 export default function App() {
@@ -320,7 +320,7 @@ export default function App() {
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(20);
       doc.setTextColor('#2EB3E8');
-      doc.text('PICKBARR DRINKS FACTORY', pageW / 2, y, { align: 'center' });
+      doc.text('LIVE BAR HOUSE', pageW / 2, y, { align: 'center' });
       y += 7;
       doc.setFontSize(9);
       doc.setTextColor('#111111');
@@ -356,7 +356,7 @@ export default function App() {
 
       doc.setFontSize(9);
       doc.setTextColor('#666666');
-      doc.text('Sucursal: PICKBARR FACTORY • Saltillo, Coah. • WhatsApp: 844-297-7011', margin, y);
+      doc.text('Sucursal: LIVE BAR HOUSE • Saltillo, Coah. • WhatsApp: 844-297-7011', margin, y);
       doc.setTextColor('#000000');
       y += 8;
 
@@ -481,7 +481,7 @@ export default function App() {
       doc.setFontSize(8);
       doc.setTextColor('#999999');
       doc.setFont('helvetica', 'bold');
-      doc.text('Design by JM • Powered by Pickbarr', pageW / 2, y, { align: 'center' });
+      doc.text('Design by JM • Powered by LiveBarHouse', pageW / 2, y, { align: 'center' });
 
       // Bottom bar color again
       colors.forEach((c, i) => {
@@ -491,13 +491,13 @@ export default function App() {
 
       // Guardar - ESTA es la clave, doc.save no blob corrupto
       doc.save(`ticket-${folioSafe}.pdf`);
-      console.log('[Pickbarr] PDF generado correctamente:', folioSafe);
+      console.log('[LiveBarHouse] PDF generado correctamente:', folioSafe);
     } catch (err) {
-      console.error('[Pickbarr] Error generando PDF con jsPDF:', err);
+      console.error('[LiveBarHouse] Error generando PDF con jsPDF:', err);
       // FALLBACK: txt para que nunca falle
       try {
         const fallback = [
-          `PICKBARR DRINKS FACTORY - TICKET ${folioSafe}`,
+          `LIVE BAR HOUSE - TICKET ${folioSafe}`,
           `Fecha: ${new Date().toLocaleString('es-MX')}`,
           `Mesa/Nombre: ${mesaInput.trim() || 'Consumo en barra'}`,
           '----------------------------------------',
@@ -510,7 +510,7 @@ export default function App() {
           `Notas: ${notasInput || 'N/A'}`,
           'WhatsApp: 844-297-7011',
           '¡GRACIAS POR TU VISITA!',
-          'Design by JM • Powered by Pickbarr',
+          'Design by JM • Powered by LiveBarHouse',
         ].join('\n');
         const blob = new Blob([fallback], { type: 'text/plain;charset=utf-8' });
         const url = URL.createObjectURL(blob);
@@ -553,13 +553,13 @@ export default function App() {
     ctx.fillStyle = '#2EB3E8';
     ctx.font = '900 26px Poppins, Inter, sans-serif';
     try {
-      const imgEl = document.querySelector('img[alt="PICKBARR"]') as HTMLImageElement | null;
+      const imgEl = document.querySelector('img[alt="LIVE BAR HOUSE"]') as HTMLImageElement | null;
       if (imgEl && imgEl.complete) {
         const logoW = 160;
         const logoH = 46;
         ctx.drawImage(imgEl, W / 2 - logoW / 2, 18, logoW, logoH);
       } else {
-        // fallback sin texto PICKBARR, solo icono
+        // fallback sin texto LIVE BAR HOUSE, solo icono
         ctx.fillText('●', W / 2, 48);
       }
     } catch {
@@ -676,7 +676,7 @@ export default function App() {
     ctx.font = '400 10px Inter, sans-serif';
     ctx.fillStyle = '#666';
     ctx.fillText('Presenta este ticket en barra. Pulpa natural y limón fresco.', W / 2, y + 30);
-    ctx.fillText('WhatsApp: 844-297-7011 • pickbarr.com/carta • No se vende alcohol a menores', W / 2, y + 46);
+    ctx.fillText('WhatsApp: 844-297-7011 • livebarhouse/carta • No se vende alcohol a menores', W / 2, y + 46);
     y += 66;
     ctx.strokeStyle = '#E5E5E5';
     ctx.lineWidth = 1;
@@ -687,7 +687,7 @@ export default function App() {
     y += 18;
     ctx.fillStyle = '#999';
     ctx.font = '700 9px Inter, sans-serif';
-    ctx.fillText('Design by JM • Powered by Pickbarr • Hoja membretada minimalista', W / 2, y);
+    ctx.fillText('Design by JM • Powered by LiveBarHouse • Hoja membretada minimalista', W / 2, y);
     topColors.forEach((c, i) => {
       ctx.fillStyle = c;
       ctx.fillRect(i * segW, H - 4, segW, 4);
@@ -735,7 +735,7 @@ export default function App() {
     }).join('\n');
     const mesa = mesaInput.trim() || 'Sin especificar';
     const totalStr = `$${totalPrice}`;
-    let msg = `Hola PickBarr! Te envío mi pedido:\n\n${lines}\n\nMesa: ${mesa}\nTotal: ${totalStr}\nTicket: ${folioSafe}\n`;
+    let msg = `Hola LiveBarHouse! Te envío mi pedido:\n\n${lines}\n\nMesa: ${mesa}\nTotal: ${totalStr}\nTicket: ${folioSafe}\n`;
     if (notasInput.trim()) msg += `Notas: ${notasInput.trim()}\n`;
     msg += `\nTicket JPG generado: ticket-${folioSafe}.jpg\n*Adjunta el ticket JPG*`;
 
@@ -744,12 +744,12 @@ export default function App() {
       const { blob, file, dataUrl } = await generateJpgTicketBlob(folioSafe);
       // preview + localStorage (best effort, small preview flag)
       setJpgPreviewUrl(dataUrl);
-      try { sessionStorage.setItem('pickbarr_last_ticket', dataUrl.slice(0, 5000)); } catch {}
+      try { sessionStorage.setItem('livebarhouse_last_ticket', dataUrl.slice(0, 5000)); } catch {}
       const nav: any = navigator;
       // Intenta Web Share API con archivos - ideal para enviar directo al WhatsApp empresa
       if (nav.canShare && nav.canShare({ files: [file] }) && nav.share) {
         try {
-          await nav.share({ files: [file], title: `Ticket Pickbarr ${folioSafe}`, text: msg });
+          await nav.share({ files: [file], title: `Ticket LiveBarHouse ${folioSafe}`, text: msg });
           setToast('Ticket JPG compartido en WhatsApp empresa 844-297-7011');
           setIsSharingJpg(false);
           return;
@@ -824,7 +824,7 @@ export default function App() {
         @keyframes jmFadeOut { from { opacity:1; } to { opacity:0; } }
         @keyframes progressShine { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
         @keyframes bothFadeIn { 0% { opacity:0; transform: scale(0.97); } 100% { opacity:1; transform: scale(1); } }
-        @keyframes pickbarrFloat { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-3px); } }
+        @keyframes livebarhouseFloat { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-3px); } }
         @keyframes neonHeaderPulse {
           0% { filter: drop-shadow(0 0 8px rgba(46,179,232,0.8)) drop-shadow(0 0 16px rgba(46,179,232,0.5)) drop-shadow(0 0 32px rgba(46,179,232,0.3)); }
           100% { filter: drop-shadow(0 0 10px rgba(46,179,232,1)) drop-shadow(0 0 20px rgba(46,179,232,0.7)) drop-shadow(0 0 40px rgba(46,179,232,0.45)); }
@@ -848,10 +848,10 @@ export default function App() {
       {showSplash && (
         <div className="fixed inset-0 z-[9999] bg-[#000000] flex items-center justify-center" style={{ animation: splashFadeOut ? 'jmFadeOut 0.5s ease forwards' : undefined }}>
           <div className="flex flex-col items-center justify-center" style={{ gap: '26px' }}>
-            {/* Logo Pickbarr arriba 320/260 - fade 0->100 en 1s - PNG transparente profesional */}
+            {/* Logo LiveBarHouse arriba 320/260 - fade 0->100 en 1s - PNG transparente profesional */}
             <div className="relative w-[260px] md:w-[320px]" style={{ opacity: 0, animation: 'bothFadeIn 1s ease forwards' }}>
               <div className="w-full flex items-center justify-center" style={{ animation: 'bothFadeIn 1s ease forwards' }}>
-                <img src={logoImg} alt="PICKBARR" className="w-full h-auto object-contain select-none" style={{ filter: 'drop-shadow(0 4px 14px rgba(0,0,0,0.4)) drop-shadow(0 2px 8px rgba(0,0,0,0.3))', background: 'transparent' }} />
+                <img src={logoImg} alt="LIVE BAR HOUSE" className="w-full h-auto object-contain select-none" style={{ filter: 'drop-shadow(0 4px 14px rgba(0,0,0,0.4)) drop-shadow(0 2px 8px rgba(0,0,0,0.3))', background: 'transparent' }} />
               </div>
             </div>
 
@@ -897,7 +897,7 @@ export default function App() {
         <div className="flex flex-col items-center">
           <img
             src={logoImg}
-            alt="PICKBARR"
+            alt="LIVE BAR HOUSE"
             className="select-none object-contain w-[160px] md:w-[200px] h-auto"
             style={{
               background: 'transparent',
@@ -1164,7 +1164,7 @@ export default function App() {
           <div className="glass rounded-[20px] border border-white/10 p-6 md:p-8 flex flex-col items-center justify-center text-center">
             <img
               src={logoImg}
-              alt="PICKBARR"
+              alt="LIVE BAR HOUSE"
               className="w-[180px] md:w-[200px] h-auto object-contain select-none"
               style={{ filter: 'drop-shadow(0 2px 10px rgba(0,0,0,0.35)) drop-shadow(0 1px 4px rgba(0,0,0,0.25))' }}
             />
@@ -1195,7 +1195,7 @@ export default function App() {
           <div className="flex flex-col items-center justify-center text-center">
             <img
               src={logoImg}
-              alt="PICKBARR"
+              alt="LIVE BAR HOUSE"
               className="w-[280px] md:w-[320px] h-auto object-contain select-none"
               style={{ filter: 'drop-shadow(0 4px 14px rgba(0,0,0,0.4)) drop-shadow(0 2px 8px rgba(0,0,0,0.3))' }}
             />
@@ -1232,7 +1232,7 @@ export default function App() {
               />
             </div>
             <div className="mt-4 flex items-center gap-2 text-[11px] tracking-[0.22em] font-bold text-white/50 uppercase">
-              <span>Design by JM • Powered by Pickbarr</span>
+              <span>Design by JM • Powered by LiveBarHouse</span>
             </div>
             <div className="mt-3 flex gap-1.5 justify-center">
               <span className="h-[1px] w-8 rounded-full bg-white/15" />
@@ -1415,10 +1415,10 @@ export default function App() {
                 <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-white/[0.08] to-transparent rounded-full blur-xl" />
                 <div className="flex items-center gap-3 relative z-10">
                   <div className="w-14 h-14 rounded-[12px] bg-white/10 border border-white/15 flex items-center justify-center backdrop-blur overflow-hidden">
-                    <PickbarrLogoBlue3D className="w-[92%] h-auto rounded-[6px]" />
+                    <LiveBarHouseLogoBlue3D className="w-[92%] h-auto rounded-[6px]" />
                   </div>
                   <div className="flex flex-col">
-                    <PickbarrLogoBlue3D className="h-[18px] w-auto rounded-[5px]" />
+                    <LiveBarHouseLogoBlue3D className="h-[18px] w-auto rounded-[5px]" />
                     <p className="text-[9px] tracking-[0.28em] font-bold text-white/60 mt-1">DRINKS FACTORY</p>
                     <div className="flex gap-1 mt-1.5">
                       <span className="h-[2px] w-5 rounded-full bg-[#FF4A7A]" />
@@ -1460,7 +1460,7 @@ export default function App() {
                   <div className="text-right">
                     <p className="text-black/40 font-bold tracking-widest text-[9px]">SUCURSAL</p>
                     <div className="flex items-center justify-end gap-1 mt-1">
-                      <PickbarrLogoBlue3D className="h-[12px] w-auto rounded-[3px]" />
+                      <LiveBarHouseLogoBlue3D className="h-[12px] w-auto rounded-[3px]" />
                       <span className="font-bold text-[11px]">FACTORY</span>
                     </div>
                     <p className="text-black/60 text-[10px]">Saltillo, Coah.</p>
@@ -1527,7 +1527,7 @@ export default function App() {
                   <p className="text-[8px] tracking-[0.2em] text-black/30 mt-3">DRINKS FACTORY • NO SE VENDE ALCOHOL A MENORES</p>
                   <div className="mt-1 flex items-center justify-center gap-1 text-[8px] text-black/30">
                     <span>Ticket #{ticketId} •</span>
-                    <PickbarrLogoBlue3D className="h-[10px] w-auto rounded-[2px]" />
+                    <LiveBarHouseLogoBlue3D className="h-[10px] w-auto rounded-[2px]" />
                     <span>.com</span>
                   </div>
                 </div>

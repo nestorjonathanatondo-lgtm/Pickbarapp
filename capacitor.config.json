@@ -1,6 +1,6 @@
 {
-  "appId": "com.pickbarr.drinks",
-  "appName": "Pickbarr",
+  "appId": "com.livebarhouse.app",
+  "appName": "LiveBarHouse",
   "webDir": "dist",
   "bundledWebRuntime": false,
   "server": {
