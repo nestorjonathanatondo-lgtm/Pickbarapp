@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Search, Flame, Droplets, Sparkles, ChevronDown, Plus, Minus, X, Trash2 } from 'lucide-react';
 
-import logoImg from "../fbe6aa6c86285750-pickbarr_3d_transparent.png";
+import logoImg from "./logo";
 import liveBarHouseBlueImg from "../photo5503600559567760843.jpeg";
 import clamatoImg from "../1a90435ea3e6933c-clamato_michelada_studio.webp";
 import clamatoImg2 from "../4a76becd9b8daa46-clamato_michelada_studio.webp";
@@ -849,7 +849,7 @@ export default function App() {
         <div className="fixed inset-0 z-[9999] bg-[#000000] flex items-center justify-center" style={{ animation: splashFadeOut ? 'jmFadeOut 0.5s ease forwards' : undefined }}>
           <div className="flex flex-col items-center justify-center" style={{ gap: '26px' }}>
             {/* Logo LiveBarHouse arriba 320/260 - fade 0->100 en 1s - PNG transparente profesional */}
-            <div className="relative w-[260px] md:w-[320px]" style={{ opacity: 0, animation: 'bothFadeIn 1s ease forwards' }}>
+            <div className="relative w-[300px] md:w-[420px]" style={{ opacity: 0, animation: 'bothFadeIn 1s ease forwards' }}>
               <div className="w-full flex items-center justify-center" style={{ animation: 'bothFadeIn 1s ease forwards' }}>
                 <img src={logoImg} alt="LIVE BAR HOUSE" className="w-full h-auto object-contain select-none" style={{ filter: 'drop-shadow(0 4px 14px rgba(0,0,0,0.4)) drop-shadow(0 2px 8px rgba(0,0,0,0.3))', background: 'transparent' }} />
               </div>
@@ -898,7 +898,7 @@ export default function App() {
           <img
             src={logoImg}
             alt="LIVE BAR HOUSE"
-            className="select-none object-contain w-[160px] md:w-[200px] h-auto"
+            className="select-none object-contain w-[280px] md:w-[360px] max-w-full h-auto"
             style={{
               background: 'transparent',
               filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.35)) drop-shadow(0 2px 6px rgba(0,0,0,0.25))',
@@ -1165,7 +1165,7 @@ export default function App() {
             <img
               src={logoImg}
               alt="LIVE BAR HOUSE"
-              className="w-[180px] md:w-[200px] h-auto object-contain select-none"
+              className="w-[260px] md:w-[320px] max-w-full h-auto object-contain select-none"
               style={{ filter: 'drop-shadow(0 2px 10px rgba(0,0,0,0.35)) drop-shadow(0 1px 4px rgba(0,0,0,0.25))' }}
             />
             <p className="mt-4 text-[12px] md:text-[13px] text-white/60 leading-[1.7] text-center max-w-[600px] mx-auto">
@@ -1196,7 +1196,7 @@ export default function App() {
             <img
               src={logoImg}
               alt="LIVE BAR HOUSE"
-              className="w-[280px] md:w-[320px] h-auto object-contain select-none"
+              className="w-[300px] md:w-[360px] max-w-full h-auto object-contain select-none"
               style={{ filter: 'drop-shadow(0 4px 14px rgba(0,0,0,0.4)) drop-shadow(0 2px 8px rgba(0,0,0,0.3))' }}
             />
             <p className="text-[11px] md:text-[12px] tracking-[0.42em] text-white/60 font-bold uppercase mt-3 text-center">DRINKS FACTORY</p>
